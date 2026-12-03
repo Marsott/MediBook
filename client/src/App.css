@@ -607,3 +607,31 @@
     flex-direction: column;
   }
 }
+
+.auth-page {
+  width: min(440px, calc(100% - 32px));
+  margin: clamp(24px, 6vw, 64px) auto;
+  padding: clamp(18px, 5vw, 28px);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-medium);
+  background: var(--color-surface);
+}
+
+.auth-form input {
+  width: 100%;
+  min-height: 46px;
+  padding: 8px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-small);
+  font: inherit;
+}
+
+.auth-form input:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.auth-form button {
+  width: 100%;
+  margin-top: 20px;
+}
