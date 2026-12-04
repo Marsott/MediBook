@@ -33,8 +33,9 @@ export default function LoginPage() {
         return;
       }
 
-      form.reset();
-      setMessage(result.message);
+
+
+    window.location.replace("/patient");
     } catch {
       setError("Δεν ήταν δυνατή η επικοινωνία με τον server.");
     } finally {

@@ -1,4 +1,62 @@
-export default function SiteHeader() {
+import { useEffect, useState } from "react";
+
+export default function SiteHeader({ sessionStatus }) {
+  const [checkedStatus, setCheckedStatus] = useState("loading");
+  const [isSigningOut, setIsSigningOut] = useState(false);
+  const [logoutError, setLogoutError] = useState("");
+
+  const status = sessionStatus ?? checkedStatus;
+
+  useEffect(() => {
+    if (sessionStatus !== undefined) return;
+
+    const controller = new AbortController();
+
+    async function checkSession() {
+      try {
+        const response = await fetch("/api/auth/me", {
+          signal: controller.signal,
+        });
+        const session = response.ok ? await response.json() : null;
+
+        if (!controller.signal.aborted) {
+          setCheckedStatus(
+            typeof session?.patientId === "string" ? "ready" : "guest",
+          );
+        }
+      } catch {
+        if (!controller.signal.aborted) {
+          setCheckedStatus("guest");
+        }
+      }
+    }
+
+    checkSession();
+    return () => controller.abort();
+  }, [sessionStatus]);
+
+  async function handleLogout() {
+    setLogoutError("");
+    setIsSigningOut(true);
+
+    try {
+      const response = await fetch("/api/auth/logout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: "{}",
+      });
+
+      if (response.status !== 204) {
+        throw new Error("Logout request failed");
+      }
+
+      window.location.replace("/");
+    } catch {
+      setLogoutError("Η αποσύνδεση απέτυχε. Δοκίμασε ξανά.");
+      setIsSigningOut(false);
+    }
+  }
+
   return (
     <header className="site-header">
       <div className="header-inner">
@@ -15,12 +73,27 @@ export default function SiteHeader() {
         </nav>
 
         <div className="header-actions">
-          <a className="button button-quiet" href="/login">
-            Σύνδεση
-          </a>
-          <a className="button button-primary button-small" href="/register">
-            Εγγραφή
-          </a>
+          {status === "ready" ? (
+            <button
+              type="button"
+              className="button button-primary button-small"
+              onClick={handleLogout}
+              disabled={isSigningOut}
+            >
+              {isSigningOut ? "Γίνεται αποσύνδεση…" : "Αποσύνδεση"}
+            </button>
+          ) : status === "loading" ? null : (
+            <>
+              <a className="button button-quiet" href="/login">
+                Σύνδεση
+              </a>
+              <a className="button button-primary button-small" href="/register">
+                Εγγραφή
+              </a>
+            </>
+          )}
+
+          {logoutError && <p role="alert">{logoutError}</p>}
         </div>
       </div>
     </header>

@@ -3,6 +3,7 @@ import jwt from "jsonwebtoken";
 import { z } from "zod";
 import { env } from "../config/env.js";
 import { pool } from "../db/pool.js";
+import { sessionCookieName, sessionCookieOptions } from "../config/sessionCookie.js";
 
 const loginSchema = z.object({
   amka: z.string().regex(/^[0-9]{11}$/),
@@ -50,12 +51,7 @@ export async function loginPatient(request, response) {
       expiresIn: env.JWT_EXPIRES_IN,
     });
 
-    response.cookie("medibook_session", token, {
-      httpOnly: true,
-      secure: env.NODE_ENV === "production",
-      sameSite: "lax",
-      path: "/api",
-    });
+    response.cookie(sessionCookieName, token, sessionCookieOptions);
 
     return response.status(200).json({
       message: "Συνδέθηκες επιτυχώς.",
