@@ -1,7 +1,9 @@
 import { useState } from "react";
 import SiteHeader from "../components/SiteHeader.jsx";
 
-export default function LoginPage() {
+export default function LoginPage({ isDoctor = false }) {
+  const endpoint = isDoctor ? "/api/doctor-auth/login" : "/api/auth/login";
+  const registerPath = isDoctor ? "/doctor/register" : "/register";
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
@@ -17,7 +19,7 @@ export default function LoginPage() {
     setIsSubmitting(true);
 
     try {
-      const response = await fetch("/api/auth/login", {
+      const response = await fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -33,9 +35,7 @@ export default function LoginPage() {
         return;
       }
 
-
-
-    window.location.replace("/patient");
+      window.location.replace("/");
     } catch {
       setError("Δεν ήταν δυνατή η επικοινωνία με τον server.");
     } finally {
@@ -47,7 +47,7 @@ export default function LoginPage() {
     <>
       <SiteHeader />
       <main className="auth-page">
-        <h1>Σύνδεση</h1>
+        <h1>{isDoctor ? "Σύνδεση ιατρού" : "Σύνδεση"}</h1>
 
         <form className="auth-form" method="post" onSubmit={handleSubmit}>
           <label className="form-field">
@@ -85,7 +85,7 @@ export default function LoginPage() {
 
         {error && <p role="alert">{error}</p>}
         <p role="status">{message}</p>
-        <p>Δεν έχεις λογαριασμό; <a href="/register">Κάνε εγγραφή</a></p>
+        <p>Δεν έχεις λογαριασμό; <a href={registerPath}>Κάνε εγγραφή</a></p>
       </main>
     </>
   );

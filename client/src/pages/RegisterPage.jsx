@@ -107,6 +107,8 @@ export default function RegisterPage() {
 
       {error && <p role="alert">{error}</p>}
       <p role="status">{message}</p>
+
+    <p>Είσαι ιατρός; <a href="/doctor/register">Εγγραφή ιατρού</a></p>
     </main>
     </>
   );

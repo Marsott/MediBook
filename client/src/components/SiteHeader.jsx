@@ -1,6 +1,10 @@
 import { useEffect, useState } from "react";
 
-export default function SiteHeader({ sessionStatus }) {
+export default function SiteHeader({
+  sessionStatus,
+  logoutEndpoint = "/api/auth/logout",
+  onAccountRoleChange,
+}) {
   const [checkedStatus, setCheckedStatus] = useState("loading");
   const [isSigningOut, setIsSigningOut] = useState(false);
   const [logoutError, setLogoutError] = useState("");
@@ -13,34 +17,35 @@ export default function SiteHeader({ sessionStatus }) {
     const controller = new AbortController();
 
     async function checkSession() {
+      let role = null;
+
       try {
-        const response = await fetch("/api/auth/me", {
-          signal: controller.signal,
-        });
+        const response = await fetch("/api/auth/session", { signal: controller.signal });
         const session = response.ok ? await response.json() : null;
 
-        if (!controller.signal.aborted) {
-          setCheckedStatus(
-            typeof session?.patientId === "string" ? "ready" : "guest",
-          );
+        if (session?.role === "doctor" || session?.role === "patient") {
+          role = session.role;
         }
       } catch {
-        if (!controller.signal.aborted) {
-          setCheckedStatus("guest");
-        }
+        role = null;
+      }
+
+      if (!controller.signal.aborted) {
+        setCheckedStatus(role ? "ready" : "guest");
+        onAccountRoleChange?.(role);
       }
     }
 
     checkSession();
     return () => controller.abort();
-  }, [sessionStatus]);
+  }, [sessionStatus, onAccountRoleChange]);
 
   async function handleLogout() {
     setLogoutError("");
     setIsSigningOut(true);
 
     try {
-      const response = await fetch("/api/auth/logout", {
+      const response = await fetch(logoutEndpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: "{}",

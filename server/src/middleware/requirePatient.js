@@ -1,36 +1,85 @@
 import jwt from "jsonwebtoken";
 import { env } from "../config/env.js";
-import { sessionCookieName } from "../config/sessionCookie.js";
+import {
+  doctorSessionAudience,
+  doctorSessionCookieName,
+  patientSessionAudience,
+  sessionCookieName,
+} from "../config/sessionCookie.js";
 
-const cookiePrefix = `${sessionCookieName}=`;
+const patientSession = {
+  role: "patient",
+  cookieName: sessionCookieName,
+  audience: patientSessionAudience,
+  acceptLegacy: true,
+};
 
-export function requirePatient(request, response, next) {
-  response.set("Cache-Control", "no-store");
+const doctorSession = {
+  role: "doctor",
+  cookieName: doctorSessionCookieName,
+  audience: doctorSessionAudience,
+};
 
+function readSessionId(request, { cookieName, audience, acceptLegacy = false }) {
+  const prefix = `${cookieName}=`;
   const cookie = (request.get("Cookie") ?? "")
     .split(";")
     .map((part) => part.trim())
-    .find((part) => part.startsWith(cookiePrefix));
+    .find((part) => part.startsWith(prefix));
 
-  const token = cookie?.slice(cookiePrefix.length);
-  let payload;
+  if (!cookie) return null;
 
   try {
-    payload = jwt.verify(token, env.JWT_SECRET, { algorithms: ["HS256"] });
+    const payload = jwt.verify(cookie.slice(prefix.length), env.JWT_SECRET, {
+      algorithms: ["HS256"],
+    });
+
+    const matchesAudience =
+      payload.aud === audience || (acceptLegacy && payload.aud === undefined);
 
     if (
-      typeof payload.sub !== "string" ||
-      !/^[1-9][0-9]*$/.test(payload.sub) ||
-      !Number.isSafeInteger(payload.exp)
+      matchesAudience &&
+      typeof payload.sub === "string" &&
+      /^[1-9][0-9]*$/.test(payload.sub) &&
+      Number.isSafeInteger(payload.exp)
     ) {
-      throw new Error("Invalid session claims");
+      return payload.sub;
     }
   } catch {
-    return response.status(401).json({
-      error: "Χρειάζεται να συνδεθείς.",
-    });
+    return null;
   }
 
-  request.patientId = payload.sub;
+  return null;
+}
+
+function unauthorized(response) {
+  return response.status(401).json({ error: "Χρειάζεται να συνδεθείς." });
+}
+
+function requireSession(session, idField) {
+  return function checkSession(request, response, next) {
+    response.set("Cache-Control", "no-store");
+
+    const id = readSessionId(request, session);
+    if (id === null) return unauthorized(response);
+
+    request[idField] = id;
+    next();
+  };
+}
+
+export const requirePatient = requireSession(patientSession, "patientId");
+export const requireDoctor = requireSession(doctorSession, "doctorId");
+
+export function requireSignedIn(request, response, next) {
+  response.set("Cache-Control", "no-store");
+
+  const session = [doctorSession, patientSession].find(
+    (candidate) => readSessionId(request, candidate) !== null,
+  );
+
+  if (!session) return unauthorized(response);
+
+  request.accountRole = session.role;
   next();
 }

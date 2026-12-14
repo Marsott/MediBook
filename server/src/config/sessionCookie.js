@@ -8,3 +8,7 @@ export const sessionCookieOptions = {
   sameSite: "lax",
   path: "/api",
 };
+
+export const doctorSessionCookieName = "medibook_doctor_session";
+export const patientSessionAudience = "medibook:patient";
+export const doctorSessionAudience = "medibook:doctor";

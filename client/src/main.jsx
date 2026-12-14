@@ -5,13 +5,16 @@ import App from './App.jsx'
 import RegisterPage from "./pages/RegisterPage.jsx";
 import LoginPage from "./pages/LoginPage.jsx";
 import PatientPage from "./pages/PatientPage.jsx";
+import DoctorRegisterPage from "./pages/DoctorRegisterPage.jsx";
+import DoctorPage from "./pages/DoctorPage.jsx";
 
 const pages = {
   "/": App,
   "/register": RegisterPage,
   "/login": LoginPage,
   "/patient": PatientPage,
-
+  "/doctor/register": DoctorRegisterPage,"/doctor/login": () => <LoginPage isDoctor />,
+  "/doctor": DoctorPage,
 };
 
 const Page = pages[window.location.pathname] ?? App;

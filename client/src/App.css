@@ -635,3 +635,91 @@
   width: 100%;
   margin-top: 20px;
 }
+
+.doctor-invite {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 32px;
+  margin-bottom: clamp(40px, 7vw, 80px);
+  padding: clamp(20px, 4vw, 36px);
+  border-radius: var(--radius-large);
+  background: var(--color-teal-light);
+}
+
+.doctor-invite-copy {
+  flex: 1 1 320px;
+}
+
+.doctor-invite h2 {
+  margin: 0 0 8px;
+  color: var(--color-navy);
+  font-size: clamp(26px, 3vw, 36px);
+}
+
+.doctor-invite p {
+  margin: 0;
+  color: var(--color-navy);
+  line-height: 1.65;
+}
+
+.doctor-invite-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@media (max-width: 700px) {
+  .doctor-invite-actions {
+    width: 100%;
+  }
+
+  .doctor-invite-actions .button {
+    flex: 1 1 150px;
+  }
+}
+
+.doctor-hours-page {
+  width: min(760px, calc(100% - 32px));
+}
+
+.doctor-hours-fields {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.doctor-hours-fields > legend,
+.doctor-hours-day > legend {
+  color: var(--color-navy);
+  font-weight: 700;
+}
+
+.doctor-hours-day {
+  min-width: 0;
+  margin: 20px 0;
+  padding: 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-small);
+}
+
+.doctor-hours-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.doctor-hours-row .form-field {
+  flex: 1 1 110px;
+  margin-top: 0;
+}
+
+.doctor-hours-row button,
+.doctor-hours-day > button {
+  width: auto;
+  margin-top: 0;
+}

@@ -51,7 +51,7 @@ export default function PatientPage() {
         {status === "error" && (
           <p role="alert">Δεν ήταν δυνατός ο έλεγχος της σύνδεσης.</p>
         )}
-        {status === "ready" && <p>Έχεις συνδεθεί επιτυχώς.</p>}
+       {status === "ready" && <a href="/">Αναζήτηση γιατρού</a>}
       </main>
     </>
   );

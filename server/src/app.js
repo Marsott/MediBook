@@ -1,9 +1,15 @@
 import express from "express";
 import { registerPatient } from "./routes/register.js";
-import { loginPatient } from "./routes/login.js";
-import { requirePatient } from "./middleware/requirePatient.js";
-import { sessionCookieName, sessionCookieOptions } from "./config/sessionCookie.js";
-
+import { loginDoctor, loginPatient } from "./routes/login.js";
+import { requireDoctor, requirePatient, requireSignedIn } from "./middleware/requirePatient.js";
+import {
+  doctorSessionCookieName,
+  sessionCookieName,
+  sessionCookieOptions,
+} from "./config/sessionCookie.js";
+import { doctorRegistrationCatalogs, listAreas, listSpecialties } from "./routes/catalogs.js";
+import { logoutDoctor, registerDoctor } from "./routes/doctorAuth.js";
+import { getOfficeHours, putOfficeHours } from "./routes/doctorOfficeHours.js";
 export const app = express();
 
 
@@ -20,11 +26,30 @@ app.post("/api/auth/logout", (request, response) => {
 
   response.set("Cache-Control", "no-store");
   response.clearCookie(sessionCookieName, sessionCookieOptions);
+  response.clearCookie(doctorSessionCookieName, sessionCookieOptions);
   return response.status(204).end();
 });
 
+app.get("/api/doctor-auth/catalogs", doctorRegistrationCatalogs);
+app.post("/api/doctor-auth/register", registerDoctor);
+app.post("/api/doctor-auth/login", loginDoctor);
+app.post("/api/doctor-auth/logout", logoutDoctor);
+app.get("/api/doctor-auth/me", requireDoctor, (request, response) => {
+  response.json({ doctorId: request.doctorId });
+});
+
+app.get("/api/doctor/office-hours", requireDoctor, getOfficeHours);
+app.put("/api/doctor/office-hours", requireDoctor, putOfficeHours);
+
+app.get("/api/specialties", requireSignedIn, listSpecialties);
+app.get("/api/areas", requireSignedIn, listAreas);
+
 app.get("/api/auth/me", requirePatient, (request, response) => {
   response.status(200).json({ patientId: request.patientId });
+});
+
+app.get("/api/auth/session", requireSignedIn, (request, response) => {
+  response.json({ role: request.accountRole });
 });
 
 app.get("/api/health", (_request, response) => {

@@ -1,5 +1,8 @@
+import { useState } from "react";
 import "./App.css";
 import SiteHeader from "./components/SiteHeader.jsx";
+import DoctorSearchFilters from "./components/DoctorSearchFilters.jsx";
+
 
 const steps = [
   {
@@ -41,11 +44,16 @@ const benefits = [
 ];
 
 function App() {
+  const [accountRole, setAccountRole] = useState("loading");
+  const isDoctor = accountRole === "doctor";
+
   return (
     <div className="app-shell">
-      <SiteHeader />
+      <SiteHeader onAccountRoleChange={setAccountRole} />
 
       <main>
+
+
         <section className="hero">
           <div className="hero-inner">
             <div className="hero-content">
@@ -65,8 +73,8 @@ function App() {
               </p>
 
               <div className="hero-actions">
-                <a className="button button-primary" href="/register">
-                  Δημιουργία λογαριασμού
+                <a className="button button-primary" href="#doctor-search-title">
+                  Αναζήτηση ιατρού
                 </a>
                 <a className="button button-secondary" href="#how-it-works">
                   Δες πώς λειτουργεί
@@ -92,48 +100,16 @@ function App() {
             <div className="hero-preview">
               <div className="preview-decoration" aria-hidden="true"></div>
 
-              <form
-                className="search-card"
-                aria-label="Προεπισκόπηση αναζήτησης ιατρού"
-                onSubmit={(event) => event.preventDefault()}
-              >
+              <section className="search-card" aria-labelledby="doctor-search-title">
                 <div className="card-heading">
                   <div>
                     <p>Νέο ραντεβού</p>
-                    <h2>Βρες τον ιατρό σου</h2>
+                    <h2 id="doctor-search-title">Βρες τον ιατρό σου</h2>
                   </div>
-                  <span className="availability-status">Διαθέσιμο</span>
                 </div>
 
-                <label className="form-field">
-                  <span>Ειδικότητα</span>
-                  <select defaultValue="">
-                    <option value="" disabled>
-                      Επίλεξε ειδικότητα
-                    </option>
-                    <option>Καρδιολόγος</option>
-                    <option>Δερματολόγος</option>
-                    <option>Παθολόγος</option>
-                  </select>
-                </label>
-
-                <label className="form-field">
-                  <span>Περιοχή</span>
-                  <select defaultValue="">
-                    <option value="" disabled>
-                      Επίλεξε περιοχή
-                    </option>
-                    <option>Αθήνα</option>
-                    <option>Πειραιάς</option>
-                    <option>Θεσσαλονίκη</option>
-                  </select>
-                </label>
-
-                <button className="search-button" type="submit">
-                  Αναζήτηση διαθέσιμων ωρών
-                  <span aria-hidden="true">→</span>
-                </button>
-              </form>
+                <DoctorSearchFilters />
+              </section>
 
               <div className="appointment-preview">
                 <div className="doctor-avatar" aria-hidden="true">
@@ -147,6 +123,36 @@ function App() {
             </div>
           </div>
         </section>
+
+        {accountRole !== "loading" && (
+          <section className="section-inner doctor-invite" aria-labelledby="doctor-invite-title">
+            <div className="doctor-invite-copy">
+              <h2 id="doctor-invite-title">{isDoctor ? "Το ιατρείο σου" : "Είσαι ιατρός;"}</h2>
+              {!isDoctor && (
+                <p>
+                  Δημιούργησε το προφίλ σου στο MediBook με την ειδικότητα
+                  και τα στοιχεία του ιατρείου σου.
+                </p>
+              )}
+            </div>
+
+            <div className="doctor-invite-actions">
+              {isDoctor ? (
+                <a className="button button-primary" href="/doctor">Περιοχή ιατρού</a>
+              ) : (
+                <>
+                  <a className="button button-primary" href="/doctor/register">
+                    Εγγραφή ιατρού
+                  </a>
+                  <a className="button button-secondary" href="/doctor/login">
+                    Σύνδεση ιατρού
+                  </a>
+                </>
+              )}
+            </div>
+          </section>
+        )}
+
 
         <section className="steps-section" id="how-it-works">
           <div className="section-inner">
@@ -193,6 +199,7 @@ function App() {
             </div>
           </div>
         </section>
+
       </main>
 
       <footer className="site-footer">
