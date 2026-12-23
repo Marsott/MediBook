@@ -10,6 +10,13 @@ import {
 import { doctorRegistrationCatalogs, listAreas, listSpecialties } from "./routes/catalogs.js";
 import { logoutDoctor, registerDoctor } from "./routes/doctorAuth.js";
 import { getOfficeHours, putOfficeHours } from "./routes/doctorOfficeHours.js";
+import { searchDoctors } from "./routes/doctors.js";
+import {
+  bookAppointment,
+  cancelPatientAppointment,
+  getDoctorAvailability,
+  listPatientAppointments,
+} from "./routes/appointments.js";
 export const app = express();
 
 
@@ -43,6 +50,11 @@ app.put("/api/doctor/office-hours", requireDoctor, putOfficeHours);
 
 app.get("/api/specialties", requireSignedIn, listSpecialties);
 app.get("/api/areas", requireSignedIn, listAreas);
+app.get("/api/doctors", requireSignedIn, searchDoctors);
+app.get("/api/doctors/:doctorId/availability", requireSignedIn, getDoctorAvailability);
+app.get("/api/appointments", requirePatient, listPatientAppointments);
+app.post("/api/appointments", requirePatient, bookAppointment);
+app.patch("/api/appointments/:appointmentId/cancel", requirePatient, cancelPatientAppointment);
 
 app.get("/api/auth/me", requirePatient, (request, response) => {
   response.status(200).json({ patientId: request.patientId });

@@ -2,6 +2,7 @@ import { useState } from "react";
 import "./App.css";
 import SiteHeader from "./components/SiteHeader.jsx";
 import DoctorSearchFilters from "./components/DoctorSearchFilters.jsx";
+import PatientAppointments from "./components/PatientAppointments.jsx";
 
 
 const steps = [
@@ -76,8 +77,8 @@ function App() {
                 <a className="button button-primary" href="#doctor-search-title">
                   Αναζήτηση ιατρού
                 </a>
-                <a className="button button-secondary" href="#how-it-works">
-                  Δες πώς λειτουργεί
+                <a className="button button-secondary" href={accountRole === "patient" ? "#my-appointments" : "#how-it-works"}>
+                  {accountRole === "patient" ? "Τα ραντεβού μου" : "Δες πώς λειτουργεί"}
                 </a>
               </div>
 
@@ -110,19 +111,11 @@ function App() {
 
                 <DoctorSearchFilters />
               </section>
-
-              <div className="appointment-preview">
-                <div className="doctor-avatar" aria-hidden="true">
-                  ΕΠ
-                </div>
-                <div>
-                  <strong>Επόμενο διαθέσιμο ραντεβού</strong>
-                  <span>Τρίτη, 21 Οκτωβρίου · 18:30</span>
-                </div>
-              </div>
             </div>
           </div>
         </section>
+
+        {accountRole === "patient" && <PatientAppointments />}
 
         {accountRole !== "loading" && (
           <section className="section-inner doctor-invite" aria-labelledby="doctor-invite-title">

@@ -7,6 +7,8 @@ import LoginPage from "./pages/LoginPage.jsx";
 import PatientPage from "./pages/PatientPage.jsx";
 import DoctorRegisterPage from "./pages/DoctorRegisterPage.jsx";
 import DoctorPage from "./pages/DoctorPage.jsx";
+import DoctorResultsPage from "./pages/DoctorResultsPage.jsx";
+import DoctorBookingPage from "./pages/DoctorBookingPage.jsx";
 
 const pages = {
   "/": App,
@@ -15,6 +17,8 @@ const pages = {
   "/patient": PatientPage,
   "/doctor/register": DoctorRegisterPage,"/doctor/login": () => <LoginPage isDoctor />,
   "/doctor": DoctorPage,
+  "/doctors": DoctorResultsPage,
+  "/doctor-booking": DoctorBookingPage,
 };
 
 const Page = pages[window.location.pathname] ?? App;

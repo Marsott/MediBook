@@ -1,15 +1,11 @@
 import argon2 from "argon2";
 import { z } from "zod";
+import { databaseId } from "../db/databaseId.js";
 import { pool } from "../db/pool.js";
 import {
   doctorSessionCookieName,
   sessionCookieOptions,
 } from "../config/sessionCookie.js";
-
-const databaseId = z.string().refine(
-  (value) => /^[1-9]\d{0,18}$/.test(value) && BigInt(value) <= 9223372036854775807n,
-  "Επίλεξε έγκυρη ειδικότητα και περιοχή.",
-);
 
 const registrationSchema = z.object({
   amka: z.string().regex(/^[0-9]{11}$/, "Το ΑΜΚΑ πρέπει να έχει 11 ψηφία."),

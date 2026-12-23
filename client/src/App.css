@@ -330,48 +330,6 @@
   font-size: 22px;
 }
 
-.appointment-preview {
-  position: relative;
-  width: calc(100% - 48px);
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin: -6px auto 0;
-  padding: 18px;
-  border: 1px solid var(--color-border);
-  border-radius: 0 0 var(--radius-medium) var(--radius-medium);
-  background: var(--color-surface);
-  box-shadow: var(--shadow-card);
-}
-
-.doctor-avatar {
-  width: 44px;
-  height: 44px;
-  flex: 0 0 auto;
-  display: grid;
-  place-items: center;
-  border-radius: 14px;
-  color: var(--color-teal-dark);
-  background: var(--color-teal-light);
-  font-size: 13px;
-  font-weight: 800;
-}
-
-.appointment-preview div:last-child {
-  display: grid;
-  gap: 4px;
-}
-
-.appointment-preview strong {
-  color: var(--color-navy);
-  font-size: 13px;
-}
-
-.appointment-preview span {
-  color: var(--color-muted);
-  font-size: 12px;
-}
-
 .steps-section,
 .benefits-section {
   padding: 88px 0;
@@ -581,10 +539,6 @@
     padding: 22px;
   }
 
-  .appointment-preview {
-    width: calc(100% - 28px);
-  }
-
   .steps-section,
   .benefits-section {
     padding: 68px 0;
@@ -722,4 +676,174 @@
 .doctor-hours-day > button {
   width: auto;
   margin-top: 0;
+}
+
+.doctor-search-page {
+  padding-block: 36px 64px;
+}
+
+.doctor-search-page > a:first-child {
+  color: var(--color-teal-dark);
+  font-weight: 650;
+}
+
+.doctor-results,
+.appointment-list {
+  display: grid;
+  gap: 14px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.doctor-result,
+.appointment-item,
+.booking-card {
+  padding: clamp(16px, 3vw, 24px);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-medium);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.doctor-result,
+.appointment-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.doctor-result h2,
+.appointment-item h4,
+.booking-card h2 {
+  margin: 0;
+  color: var(--color-navy);
+}
+
+.doctor-result p,
+.appointment-item p {
+  margin: 6px 0 0;
+}
+
+.doctor-booking-page {
+  max-width: 720px;
+}
+
+.booking-card {
+  margin-top: 24px;
+}
+
+.booking-form fieldset {
+  min-width: 0;
+  margin: 16px 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.booking-days {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(104px, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.booking-day {
+  position: relative;
+}
+
+.booking-day input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.booking-day span {
+  display: grid;
+  min-height: 44px;
+  padding: 8px;
+  place-items: center;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-small);
+  color: var(--color-navy);
+  background: var(--color-background);
+  font-size: 14px;
+  font-weight: 650;
+  text-align: center;
+  cursor: pointer;
+}
+
+.booking-day input:checked + span {
+  border-color: var(--color-teal);
+  color: var(--color-surface);
+  background: var(--color-teal);
+}
+
+.booking-day input:focus-visible + span {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.booking-day input:disabled + span {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.booking-form textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-small);
+  color: var(--color-text);
+  background: var(--color-background);
+  font: inherit;
+  font-weight: 400;
+  resize: vertical;
+}
+
+.booking-form textarea:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+.booking-form .button {
+  margin-top: 20px;
+}
+
+.booking-form button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.patient-appointments {
+  padding-block: 36px;
+  scroll-margin-top: 20px;
+}
+
+.patient-appointments h2,
+.appointment-group h3 {
+  color: var(--color-navy);
+}
+
+.appointment-group {
+  margin-top: 24px;
+}
+
+.appointment-cancelled {
+  color: #a12622;
+  font-weight: 700;
+}
+
+.appointment-confirmation > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.appointment-item button:disabled {
+  opacity: 0.6;
+  cursor: default;
 }
